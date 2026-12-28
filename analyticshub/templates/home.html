@@ -1,87 +1,201 @@
 {% extends "site_base.html" %}{% block title %}AnalyticsHub | StatWise AI — Business intelligence for every company{% endblock %}{% block content %}
 <style>
-  .hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center; padding-top:34px; }
-  .hero h1.big { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height:1.05; margin:.2em 0; }
-  .hero .lead { font-size:1.08rem; max-width:34rem; }
-  .kpirow { display:flex; gap:14px; margin:22px 0 26px; }
-  .kpi { flex:1; background:#fff; border:1px solid #E6ECF1; border-radius:12px; padding:12px 16px;
-         box-shadow:0 1px 3px rgba(30,76,110,.06); }
-  .kpi .v { font-size:1.45rem; font-weight:800; color:#1E4C6E; }
-  .kpi .l { font-size:.74rem; color:#6B7A88; text-transform:uppercase; letter-spacing:.06em; }
-  .kpi .d { font-size:.78rem; font-weight:700; }
-  .up { color:#1F9D6B; } .down { color:#C44242; }
-  .shot { background:linear-gradient(160deg,#1E4C6E 0%,#163A56 70%); border-radius:16px; padding:22px;
-          box-shadow:0 14px 40px rgba(30,76,110,.25); }
-  .shot .bar { display:flex; gap:6px; margin-bottom:14px; }
-  .shot .bar i { width:10px; height:10px; border-radius:50%; background:#3E5F7E; display:inline-block; }
-  .shot .bar i:first-child { background:#E46726; }
-  .shot h4 { color:#fff; font-size:.85rem; font-weight:600; margin:0 0 4px; letter-spacing:.04em; }
-  .shot .sub { color:#9FB7CC; font-size:.72rem; margin-bottom:10px; }
-  .band { background:#fff; border:1px solid #E6ECF1; border-radius:12px; padding:18px 22px; margin-top:26px;
-          display:flex; gap:26px; justify-content:space-between; flex-wrap:wrap; }
-  .band b { font-size:1.3rem; color:#1E4C6E; display:block; }
-  .band span { font-size:.8rem; color:#6B7A88; }
-  .std { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 8px; }
-  .std div { background:#fff; border:1px solid #E6ECF1; border-radius:10px; padding:12px 14px; font-size:.86rem; }
-  .std b { color:#1E4C6E; display:block; margin-bottom:2px; }
-  @media (max-width: 900px){ .hero{grid-template-columns:1fr} .std{grid-template-columns:1fr 1fr} }
+  /* ---------- page-wide dark premium theme (scoped to home) ---------- */
+  body { background:#06101F !important; }
+  .sitebar { background:rgba(6,16,31,.85) !important; backdrop-filter:blur(12px);
+             border-bottom:1px solid rgba(0,210,255,.12); }
+  .sitebar a, .sitebar .linkbtn { color:#E7F1FA !important; }
+  .sitefoot { background:#040A15 !important; border-top:1px solid rgba(0,210,255,.12); color:#5E7A94 !important; }
+
+  .hz { color-scheme:dark; }
+  .hz .wrap-inner { max-width:1180px; margin:0 auto; padding:0 28px; }
+  .hz-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.72rem; font-weight:700;
+                letter-spacing:.16em; color:#20E28F; border:1px solid rgba(32,226,143,.35);
+                background:rgba(32,226,143,.08); padding:6px 14px; border-radius:999px; }
+  .hz-eyebrow::before { content:""; width:7px; height:7px; border-radius:50%;
+                        background:#20E28F; box-shadow:0 0 12px #20E28F; }
+  .hz h1 { font-family:'Manrope',sans-serif; font-weight:800; color:#fff;
+           font-size:clamp(2.3rem, 4.6vw, 3.6rem); line-height:1.06; letter-spacing:-.02em; margin:.35em 0; }
+  .hz h1 .grad { background:linear-gradient(92deg,#00D2FF 0%,#20E28F 90%);
+                 -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hz .sub { color:#A9BED2; font-size:1.1rem; line-height:1.65; max-width:33rem; margin:0 0 26px; }
+  .hz-cta { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
+  .hz-btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; font-size:.95rem;
+            text-decoration:none; transition:transform .15s ease, box-shadow .15s ease; }
+  .hz-btn.primary { background:linear-gradient(92deg,#00D2FF,#1E90FF); color:#04121F;
+                    box-shadow:0 8px 28px rgba(0,210,255,.35); }
+  .hz-btn.primary:hover { transform:translateY(-2px); box-shadow:0 12px 34px rgba(0,210,255,.5); }
+  .hz-btn.ghost { color:#E7F1FA; border:1px solid rgba(0,210,255,.35); }
+  .hz-btn.ghost:hover { border-color:#00D2FF; background:rgba(0,210,255,.07); }
+  .hz-stats { display:flex; gap:34px; flex-wrap:wrap; }
+  .hz-stats b { display:block; font-size:1.7rem; font-weight:800; color:#fff; }
+  .hz-stats b em { font-style:normal; color:#20E28F; }
+  .hz-stats span { font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:#5E7A94; }
+
+  .hz-hero { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center;
+             padding:56px 0 30px; position:relative; }
+  .hz-hero::before { content:""; position:absolute; width:560px; height:560px; right:-140px; top:-160px;
+             background:radial-gradient(circle, rgba(0,210,255,.16) 0%, transparent 65%); pointer-events:none; }
+  .hz-visual { position:relative; }
+  .hz-visual img { width:100%; border-radius:16px; display:block;
+                   border:1px solid rgba(0,210,255,.25);
+                   box-shadow:0 30px 80px rgba(0,210,255,.18), 0 6px 24px rgba(0,0,0,.5); }
+  .hz-chip { position:absolute; background:rgba(10,25,47,.88); backdrop-filter:blur(10px);
+             border:1px solid rgba(0,210,255,.3); border-radius:12px; padding:10px 16px;
+             box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .hz-chip .v { font-weight:800; color:#20E28F; font-size:1.05rem; }
+  .hz-chip .l { font-size:.68rem; letter-spacing:.1em; color:#8FA9C2; text-transform:uppercase; }
+  .hz-chip.c1 { top:-16px; right:-14px; }
+  .hz-chip.c2 { bottom:-16px; left:-18px; }
+  .hz-chip.c2 .v { color:#00D2FF; }
+
+  /* ---------- glass cards ---------- */
+  .hz-section { padding:58px 0 8px; }
+  .hz-h2 { font-family:'Manrope',sans-serif; font-weight:800; color:#fff; font-size:clamp(1.5rem,2.6vw,2.1rem);
+           letter-spacing:-.01em; margin:.2em 0 .35em; }
+  .hz-h2 .accent { color:#20E28F; }
+  .hz-lead2 { color:#8FA9C2; max-width:44rem; margin-bottom:30px; line-height:1.6; }
+  .hz-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:22px; }
+  .hz-grid4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+  .hz-card { background:linear-gradient(165deg, rgba(16,35,58,.92), rgba(8,20,38,.92));
+             border:1px solid rgba(0,210,255,.14); border-radius:16px; padding:24px;
+             transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .hz-card:hover { border-color:rgba(0,210,255,.45); transform:translateY(-4px);
+                   box-shadow:0 18px 44px rgba(0,210,255,.13); }
+  .hz-card h3 { color:#fff; font-size:1.05rem; font-weight:700; margin:12px 0 8px; }
+  .hz-card p { color:#8FA9C2; font-size:.9rem; line-height:1.6; margin:0 0 14px; }
+  .hz-card .tag { display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.12em;
+                  text-transform:uppercase; color:#00D2FF; border:1px solid rgba(0,210,255,.3);
+                  border-radius:999px; padding:3px 10px; }
+  .hz-card a.open { color:#20E28F; font-weight:700; font-size:.88rem; text-decoration:none; }
+  .hz-card svg.mini { width:100%; height:86px; display:block; margin:2px 0 10px; }
+  .hz-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+             font-size:1.15rem; background:rgba(0,210,255,.1); border:1px solid rgba(0,210,255,.25); }
+  .std-card b { color:#fff; display:block; font-size:.95rem; margin:10px 0 6px; }
+  .std-card p { font-size:.82rem; margin:0 !important; }
+
+  /* ---------- steps + cta ---------- */
+  .hz-step { position:relative; background:transparent; border:1px solid rgba(0,210,255,.14);
+             border-radius:16px; padding:22px; }
+  .hz-step .n { font-size:.8rem; font-weight:800; color:#20E28F; letter-spacing:.12em; }
+  .hz-cta-band { margin:64px 0 70px; border-radius:20px; padding:46px 48px;
+                 background:linear-gradient(100deg, rgba(0,210,255,.16), rgba(32,226,143,.1));
+                 border:1px solid rgba(0,210,255,.3); display:flex; align-items:center;
+                 justify-content:space-between; gap:26px; flex-wrap:wrap; }
+  .hz-cta-band h2 { color:#fff; font-family:'Manrope',sans-serif; font-size:1.6rem; font-weight:800; margin:0 0 6px; }
+  .hz-cta-band p { color:#A9BED2; margin:0; }
+  @media (max-width: 960px){ .hz-hero{grid-template-columns:1fr} .hz-grid{grid-template-columns:1fr}
+    .hz-grid4{grid-template-columns:1fr 1fr} }
 </style>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow red">STATWISE AI · ANALYTICS PLATFORM</div>
-    <h1 class="big">Your data. Your apps.<br><span>Statistical expertise built in.</span></h1>
-    <p class="lead">Register for a private workspace, upload CSV or Excel, and get instant KPIs, trends and
-    breakdowns — plus a curated line of analytics products, from supply-chain risk to clinical CDISC, each with
-    a disciplined AI assistant that only ever sees aggregated summaries.</p>
-    <div class="actions"><a class="btn red" href="{{ url_for('register') }}">Create your workspace</a>
-    <a class="btn ghost" href="{{ url_for('products') }}">Browse the product line</a></div>
-    <div class="kpirow">
-      <div class="kpi"><div class="v">12</div><div class="l">Analytics products</div></div>
-      <div class="kpi"><div class="v">500k</div><div class="l">Rows per upload</div></div>
-      <div class="kpi"><div class="v">100%</div><div class="l">Tenant-isolated</div></div>
-      <div class="kpi"><div class="v">&lt;30s</div><div class="l">Upload to insight</div></div>
+<div class="hz">
+<section class="wrap-inner">
+  <div class="hz-hero">
+    <div>
+      <span class="hz-eyebrow">STATWISE AI · ANALYTICS PLATFORM</span>
+      <h1>Your data. Your apps.<br><span class="grad">Statistical expertise, built in.</span></h1>
+      <p class="sub">Create a private workspace, upload a spreadsheet, and get instant KPIs, trends and
+      breakdowns — plus a curated product line from supply-chain risk to clinical CDISC, each with a
+      disciplined AI assistant that only ever sees aggregated summaries.</p>
+      <div class="hz-cta">
+        <a class="hz-btn primary" href="{{ url_for('register') }}">Create your workspace →</a>
+        <a class="hz-btn ghost" href="{{ url_for('products') }}">Browse the product line</a>
+      </div>
+      <div class="hz-stats">
+        <div><b>12</b><span>Analytics products</span></div>
+        <div><b>500k</b><span>Rows per upload</span></div>
+        <div><b><em>100%</em></b><span>Tenant-isolated</span></div>
+        <div><b>&lt;30s</b><span>Upload → insight</span></div>
+      </div>
+    </div>
+    <div class="hz-visual">
+      <img src="{{ url_for('static', filename='img/hero.png') }}" alt="Live analytics dashboard on a laptop — dark mode with glowing charts">
+      <div class="hz-chip c1"><div class="v">▲ +18.4%</div><div class="l">Revenue trend</div></div>
+      <div class="hz-chip c2"><div class="v">10,482 rows</div><div class="l">analysed in 27 s</div></div>
     </div>
   </div>
-  <div class="shot" aria-hidden="true">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <h4>Q4 REVENUE DASHBOARD — LIVE VIEW</h4>
-    <div class="sub">Auto-generated 30 seconds after upload · grouped by region</div>
-    <svg viewBox="0 0 420 210" width="100%" role="img">
-      <polyline points="0,170 40,158 80,164 120,138 160,146 200,118 240,124 280,96 320,88 360,60 420,38"
-                fill="none" stroke="#E46726" stroke-width="4" stroke-linecap="round"/>
-      <polyline points="0,170 40,158 80,164 120,138 160,146 200,118 240,124 280,96 320,88 360,60 420,38
-                420,210 0,210" fill="rgba(228,103,38,.14)" stroke="none"/>
-      <polyline points="0,185 50,180 100,172 150,168 200,158 250,150 300,142 350,132 420,118"
-                fill="none" stroke="#7FA8C9" stroke-width="2.5" stroke-dasharray="6 5"/>
-      <line x1="0" y1="205" x2="420" y2="205" stroke="#3E5F7E" stroke-width="1"/>
-      <circle cx="420" cy="38" r="5" fill="#E46726"/>
-    </svg>
+</section>
+
+<section class="wrap-inner hz-section">
+  <h2 class="hz-h2">The product line — <span class="accent">every app, one standard.</span></h2>
+  <p class="hz-lead2">From supply-chain risk to clinical CDISC: every product ships with your-own-data upload,
+  a documented data dictionary, a bundled example dataset and a grounded AI assistant.</p>
+  <div class="hz-grid">
+    <div class="hz-card">
+      <span class="tag">Markets</span>
+      <svg class="mini" viewBox="0 0 300 86" preserveAspectRatio="none">
+        <line x1="40" y1="20" x2="40" y2="60" stroke="#20E28F" stroke-width="2"/><rect x="35" y="28" width="10" height="24" fill="#20E28F" rx="2"/>
+        <line x1="80" y1="14" x2="80" y2="52" stroke="#C44242" stroke-width="2"/><rect x="75" y="22" width="10" height="22" fill="#C44242" rx="2"/>
+        <line x1="120" y1="10" x2="120" y2="48" stroke="#20E28F" stroke-width="2"/><rect x="115" y="18" width="10" height="24" fill="#20E28F" rx="2"/>
+        <polyline points="150,60 180,48 210,52 240,34 270,24" fill="none" stroke="#00D2FF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="270" cy="24" r="4" fill="#00D2FF"/>
+      </svg>
+      <h3>Market AI Assistant</h3>
+      <p>Live TradingView feed, 1-minute to all-history windows, volume profile, Fibonacci and a dual-provider AI read.</p>
+      <a class="open" href="{{ url_for('products') }}">Explore →</a>
+    </div>
+    <div class="hz-card">
+      <span class="tag">Supply chain</span>
+      <svg class="mini" viewBox="0 0 300 86" preserveAspectRatio="none">
+        <rect x="20" y="46" width="26" height="34" fill="rgba(0,210,255,.9)" rx="3"/>
+        <rect x="60" y="30" width="26" height="50" fill="rgba(0,210,255,.7)" rx="3"/>
+        <rect x="100" y="54" width="26" height="26" fill="rgba(0,210,255,.5)" rx="3"/>
+        <rect x="140" y="22" width="26" height="58" fill="rgba(32,226,143,.85)" rx="3"/>
+        <rect x="180" y="38" width="26" height="42" fill="rgba(0,210,255,.65)" rx="3"/>
+        <rect x="220" y="14" width="26" height="66" fill="rgba(32,226,143,.95)" rx="3"/>
+      </svg>
+      <h3>Delivery Risk &amp; Control Tower</h3>
+      <p>Predict late-delivery risk per order, monitor suppliers, stockout scores and demand forecasts in one tower.</p>
+      <a class="open" href="{{ url_for('products') }}">Explore →</a>
+    </div>
+    <div class="hz-card">
+      <span class="tag">Customers</span>
+      <svg class="mini" viewBox="0 0 300 86" preserveAspectRatio="none">
+        <circle cx="150" cy="43" r="34" fill="none" stroke="#0E2036" stroke-width="14"/>
+        <path d="M 150 9 A 34 34 0 1 1 116 62" fill="none" stroke="#00D2FF" stroke-width="14" stroke-linecap="round"/>
+        <text x="150" y="49" text-anchor="middle" fill="#E7F1FA" font-size="16" font-weight="700">26%</text>
+      </svg>
+      <h3>Customer Churn Dashboard</h3>
+      <p>Churn probability per customer, driver analysis and an AI assistant that explains the why.</p>
+      <a class="open" href="{{ url_for('products') }}">Explore →</a>
+    </div>
+    <div class="hz-card">
+      <span class="tag">Clinical</span>
+      <svg class="mini" viewBox="0 0 300 86" preserveAspectRatio="none">
+        <path d="M10,10 L90,10 L150,38 L230,52 L290,62" fill="none" stroke="#20E28F" stroke-width="3" stroke-linecap="round"/>
+        <path d="M10,10 L70,10 L120,44 L190,70 L290,78" fill="none" stroke="#00D2FF" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="84" x2="290" y2="84" stroke="#3E5F7E" stroke-width="1"/>
+      </svg>
+      <h3>Clinical / CDISC AI Agent</h3>
+      <p>ADaM datasets, Kaplan–Meier and Cox regression, grounded in your SOPs — from basic to advanced depth.</p>
+      <a class="open" href="{{ url_for('products') }}">Explore →</a>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="band">
-    <div><b>Private workspaces</b><span>every company isolated, every dataset access-checked</span></div>
-    <div><b>Own-data standard</b><span>upload templates + data dictionaries in every product</span></div>
-    <div><b>Dual-provider AI</b><span>Gemini or Claude — aggregated summaries only, consent first</span></div>
-    <div><b>Statistics you can defend</b><span>multiplicity control, effect sizes, Cox regression</span></div>
+<section class="wrap-inner hz-section">
+  <h2 class="hz-h2">The StatWise standard — <span class="accent">no exceptions.</span></h2>
+  <div class="hz-grid4">
+    <div class="hz-card std-card"><div class="hz-icon">📤</div><b>Upload my data</b><p>Your own CSV, validated against a documented dictionary — results on your data, not demo data.</p></div>
+    <div class="hz-card std-card"><div class="hz-icon">📖</div><b>Data structure page</b><p>Variable dictionary and a downloadable template in every product. You always know what fits.</p></div>
+    <div class="hz-card std-card"><div class="hz-icon">📦</div><b>Example dataset</b><p>Realistic bundled data — try the full analysis in one click before uploading anything.</p></div>
+    <div class="hz-card std-card"><div class="hz-icon">🤖</div><b>AI assistant</b><p>Gemini or Claude. Consent first, rate-limited, aggregated summaries only — never your raw rows.</p></div>
   </div>
 </section>
 
-<section style="padding-top:38px">
-  <div class="eyebrow red">THE STATWISE STANDARD — EVERY PRODUCT, NO EXCEPTIONS</div>
-  <div class="std">
-    <div><b>📤 Upload my data</b>validated CSV against a documented dictionary</div>
-    <div><b>📖 Data structure page</b>variable dictionary + downloadable template</div>
-    <div><b>📦 Example dataset</b>bundled, realistic, one click away</div>
-    <div><b>🤖 AI assistant</b>grounded, consented, rate-limited, aggregated-only</div>
+<section class="wrap-inner hz-section">
+  <div class="hz-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="hz-step"><div class="n">STEP 01</div><h3 style="color:#fff;margin:8px 0">Register</h3><p style="color:#8FA9C2;font-size:.88rem;margin:0">Your company gets a private workspace — isolated from everyone else.</p></div>
+    <div class="hz-step"><div class="n">STEP 02</div><h3 style="color:#fff;margin:8px 0">Upload</h3><p style="color:#8FA9C2;font-size:.88rem;margin:0">CSV or Excel up to 500k rows — types, dates and currency detected automatically.</p></div>
+    <div class="hz-step"><div class="n">STEP 03</div><h3 style="color:#fff;margin:8px 0">Decide</h3><p style="color:#8FA9C2;font-size:.88rem;margin:0">KPIs, trends, breakdowns and AI insights in seconds — defensible statistics.</p></div>
   </div>
 </section>
 
-<section class="grid3" style="padding-top:26px">
-  <article class="card"><div class="n">01</div><h3>Private by design</h3><p>Every company gets an isolated workspace. Datasets are only ever reachable by that company's signed-in users.</p></article>
-  <article class="card"><div class="n">02</div><h3>Bring your data</h3><p>CSV and Excel uploads with automatic detection of numbers, dates, categories and identifiers.</p></article>
-  <article class="card"><div class="n">03</div><h3>Instant dashboards</h3><p>KPIs, time trends, rankings, distributions and plain-language insights generated in seconds.</p></article>
+<section class="wrap-inner">
+  <div class="hz-cta-band">
+    <div><h2>Turn your next spreadsheet into decisions.</h2><p>Free to start · no setup · private by design</p></div>
+    <a class="hz-btn primary" href="{{ url_for('register') }}">Create your workspace →</a>
+  </div>
 </section>
+</div>
 {% endblock %}
