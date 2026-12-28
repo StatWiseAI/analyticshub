@@ -1,0 +1,32 @@
+{% extends "site_base.html" %}{% block title %}Live demos | AnalyticsHub{% endblock %}{% block content %}
+<section style="padding-top:36px">
+  <div class="eyebrow red">TRY BEFORE YOU REGISTER</div>
+  <h1 class="big">Live <span>demos</span></h1>
+  <p class="lead">Three ways to experience the platform — one runs right here without an account; the others are the actual deployed StatWise apps, using the latest versions.</p>
+  <div class="grid3" style="margin-top:26px">
+    <article class="card">
+      <div class="n">01 · HERE</div>
+      <h3>Uber India BI Demo</h3>
+      <p>150,000 real-world bookings, 5 analytic pages, filters and a rule-based assistant — running natively in this hub. No login needed.</p>
+      <a class="btn red" href="{{ url_for('demo.home') }}">Open demo →</a>
+    </article>
+    <article class="card">
+      <div class="n">02 · DEPLOYED APP</div>
+      <h3>Clinical / CDISC AI Agent</h3>
+      <p>The full product: example hypertension &amp; oncology studies, Kaplan–Meier, Cox regression, SOP-grounded AI. Login: demo credentials on request.</p>
+      {% set p1 = prods.get('clinical-cdisc-ai-agent') %}
+      {% if p1 and p1.deploy_url %}<a class="btn red" href="{{ p1.deploy_url }}" target="_blank" rel="noopener">Open app ↗</a>
+      {% else %}<span class="muted">URL coming soon — set it in /admin/products</span>{% endif %}
+    </article>
+    <article class="card">
+      <div class="n">03 · DEPLOYED APP</div>
+      <h3>Market AI Assistant</h3>
+      <p>Live TradingView feed, 1-minute to all-history windows, volume profile, Fibonacci, trade plan and a dual-provider AI read.</p>
+      {% set p2 = prods.get('market-ai-assistant') %}
+      {% if p2 and p2.deploy_url %}<a class="btn red" href="{{ p2.deploy_url }}" target="_blank" rel="noopener">Open app ↗</a>
+      {% else %}<span class="muted">URL coming soon — set it in /admin/products</span>{% endif %}
+    </article>
+  </div>
+  <p style="margin-top:26px"><a href="{{ url_for('home') }}">← Back to the home page</a></p>
+</section>
+{% endblock %}

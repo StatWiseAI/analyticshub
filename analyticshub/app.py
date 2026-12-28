@@ -279,6 +279,13 @@ def create_app(config=None):
         catalog.seed(db)
         _bootstrap_site_admin(app)
 
+    @app.get("/demos")
+    def demos():
+        slugs = ("clinical-cdisc-ai-agent", "market-ai-assistant")
+        prods = {p.slug: p for p in db.session.scalars(
+            db.select(Product).filter(Product.slug.in_(slugs)))}
+        return render_template("demos.html", page="demos", prods=prods)
+
     # ------------------------------------------------------------ catalogue (public)
     @app.get("/products")
     def products():

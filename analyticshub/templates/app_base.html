@@ -11,7 +11,7 @@
 <a class="nav-link" href="{{ url_for('workspace') }}"><span>←</span>Workspace</a>{% endif %}</nav>
 <div class="sidebar-bottom">{% if mode=='demo' %}<div class="live-dot"></div><span>Sample data</span>{% else %}<div class="live-dot"></div><span>{{ current_user.company.name }}</span>{% endif %}</div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">{{ 'UBER INDIA · OPERATIONS INTELLIGENCE' if mode=='demo' else 'PRIVATE · ' ~ current_user.company.name|upper }}</div><div class="top-title">{{ 'Executive analytics' if mode=='demo' else 'Dataset analytics' }}</div></div>
-{% if mode=='demo' %}<span style="display:flex;gap:10px;align-items:center"><a class="ai-button" href="{{ url_for('demo.ai_page') }}">✦ Ask AI</a>{% if current_user.is_authenticated %}<a class="btn ghost sm" href="{{ url_for('workspace') }}">My workspace</a>{% else %}<a class="btn ghost sm" href="{{ url_for('register') }}">Create workspace</a>{% endif %}</span>
+{% if mode=='demo' %}<span style="display:flex;gap:10px;align-items:center"><a class="btn ghost sm" href="{{ url_for('demos') }}">← Demos</a><a class="btn ghost sm" href="{{ url_for('home') }}">← AnalyticsHub home</a><a class="ai-button" href="{{ url_for('demo.ai_page') }}">✦ Ask AI</a>{% if current_user.is_authenticated %}<a class="btn ghost sm" href="{{ url_for('workspace') }}">My workspace</a>{% else %}<a class="btn ghost sm" href="{{ url_for('register') }}">Create workspace</a>{% endif %}</span>
 {% else %}<a class="btn ghost sm" href="{{ url_for('workspace') }}">← All datasets</a>{% endif %}</header>
 {% include "_flash.html" %}
 <section class="content">{% block content %}{% endblock %}</section><footer>ANALYTICSHUB <span>•</span> DATA-DRIVEN DECISIONS</footer></main></body></html>
