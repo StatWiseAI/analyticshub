@@ -1,7 +1,87 @@
-{% extends "site_base.html" %}{% block title %}AnalyticsHub | Business intelligence for every company{% endblock %}{% block content %}
-<section style="padding-top:30px"><div class="eyebrow red">BUSINESS INTELLIGENCE PLATFORM</div><h1 class="big">Turn any spreadsheet<br>into <span>decisions.</span></h1>
-<p class="lead">Upload CSV or Excel files to your company's private workspace and get automatic KPIs, trends, breakdowns and insights — no setup, no code.</p>
-<div class="actions"><a class="btn red" href="{{ url_for('register') }}">Create your workspace</a><a class="btn ghost" href="{{ url_for('demo.home') }}">Explore the live Uber India demo</a></div>
-<div class="grid3"><article class="card"><div class="n">01</div><h3>Private by design</h3><p>Every company gets an isolated workspace. Datasets are only ever reachable by that company's signed-in users.</p></article>
-<article class="card"><div class="n">02</div><h3>Bring your data</h3><p>CSV and Excel uploads with automatic detection of numbers, dates, categories and identifiers.</p></article>
-<article class="card"><div class="n">03</div><h3>Instant dashboards</h3><p>KPIs, time trends, rankings, distributions and plain-language insights generated in seconds.</p></article></div></section>{% endblock %}
+{% extends "site_base.html" %}{% block title %}AnalyticsHub | StatWise AI — Business intelligence for every company{% endblock %}{% block content %}
+<style>
+  .hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center; padding-top:34px; }
+  .hero h1.big { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height:1.05; margin:.2em 0; }
+  .hero .lead { font-size:1.08rem; max-width:34rem; }
+  .kpirow { display:flex; gap:14px; margin:22px 0 26px; }
+  .kpi { flex:1; background:#fff; border:1px solid #E6ECF1; border-radius:12px; padding:12px 16px;
+         box-shadow:0 1px 3px rgba(30,76,110,.06); }
+  .kpi .v { font-size:1.45rem; font-weight:800; color:#1E4C6E; }
+  .kpi .l { font-size:.74rem; color:#6B7A88; text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .d { font-size:.78rem; font-weight:700; }
+  .up { color:#1F9D6B; } .down { color:#C44242; }
+  .shot { background:linear-gradient(160deg,#1E4C6E 0%,#163A56 70%); border-radius:16px; padding:22px;
+          box-shadow:0 14px 40px rgba(30,76,110,.25); }
+  .shot .bar { display:flex; gap:6px; margin-bottom:14px; }
+  .shot .bar i { width:10px; height:10px; border-radius:50%; background:#3E5F7E; display:inline-block; }
+  .shot .bar i:first-child { background:#E46726; }
+  .shot h4 { color:#fff; font-size:.85rem; font-weight:600; margin:0 0 4px; letter-spacing:.04em; }
+  .shot .sub { color:#9FB7CC; font-size:.72rem; margin-bottom:10px; }
+  .band { background:#fff; border:1px solid #E6ECF1; border-radius:12px; padding:18px 22px; margin-top:26px;
+          display:flex; gap:26px; justify-content:space-between; flex-wrap:wrap; }
+  .band b { font-size:1.3rem; color:#1E4C6E; display:block; }
+  .band span { font-size:.8rem; color:#6B7A88; }
+  .std { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 8px; }
+  .std div { background:#fff; border:1px solid #E6ECF1; border-radius:10px; padding:12px 14px; font-size:.86rem; }
+  .std b { color:#1E4C6E; display:block; margin-bottom:2px; }
+  @media (max-width: 900px){ .hero{grid-template-columns:1fr} .std{grid-template-columns:1fr 1fr} }
+</style>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow red">STATWISE AI · ANALYTICS PLATFORM</div>
+    <h1 class="big">Your data. Your apps.<br><span>Statistical expertise built in.</span></h1>
+    <p class="lead">Register for a private workspace, upload CSV or Excel, and get instant KPIs, trends and
+    breakdowns — plus a curated line of analytics products, from supply-chain risk to clinical CDISC, each with
+    a disciplined AI assistant that only ever sees aggregated summaries.</p>
+    <div class="actions"><a class="btn red" href="{{ url_for('register') }}">Create your workspace</a>
+    <a class="btn ghost" href="{{ url_for('products') }}">Browse the product line</a></div>
+    <div class="kpirow">
+      <div class="kpi"><div class="v">12</div><div class="l">Analytics products</div></div>
+      <div class="kpi"><div class="v">500k</div><div class="l">Rows per upload</div></div>
+      <div class="kpi"><div class="v">100%</div><div class="l">Tenant-isolated</div></div>
+      <div class="kpi"><div class="v">&lt;30s</div><div class="l">Upload to insight</div></div>
+    </div>
+  </div>
+  <div class="shot" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <h4>Q4 REVENUE DASHBOARD — LIVE VIEW</h4>
+    <div class="sub">Auto-generated 30 seconds after upload · grouped by region</div>
+    <svg viewBox="0 0 420 210" width="100%" role="img">
+      <polyline points="0,170 40,158 80,164 120,138 160,146 200,118 240,124 280,96 320,88 360,60 420,38"
+                fill="none" stroke="#E46726" stroke-width="4" stroke-linecap="round"/>
+      <polyline points="0,170 40,158 80,164 120,138 160,146 200,118 240,124 280,96 320,88 360,60 420,38
+                420,210 0,210" fill="rgba(228,103,38,.14)" stroke="none"/>
+      <polyline points="0,185 50,180 100,172 150,168 200,158 250,150 300,142 350,132 420,118"
+                fill="none" stroke="#7FA8C9" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <line x1="0" y1="205" x2="420" y2="205" stroke="#3E5F7E" stroke-width="1"/>
+      <circle cx="420" cy="38" r="5" fill="#E46726"/>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="band">
+    <div><b>Private workspaces</b><span>every company isolated, every dataset access-checked</span></div>
+    <div><b>Own-data standard</b><span>upload templates + data dictionaries in every product</span></div>
+    <div><b>Dual-provider AI</b><span>Gemini or Claude — aggregated summaries only, consent first</span></div>
+    <div><b>Statistics you can defend</b><span>multiplicity control, effect sizes, Cox regression</span></div>
+  </div>
+</section>
+
+<section style="padding-top:38px">
+  <div class="eyebrow red">THE STATWISE STANDARD — EVERY PRODUCT, NO EXCEPTIONS</div>
+  <div class="std">
+    <div><b>📤 Upload my data</b>validated CSV against a documented dictionary</div>
+    <div><b>📖 Data structure page</b>variable dictionary + downloadable template</div>
+    <div><b>📦 Example dataset</b>bundled, realistic, one click away</div>
+    <div><b>🤖 AI assistant</b>grounded, consented, rate-limited, aggregated-only</div>
+  </div>
+</section>
+
+<section class="grid3" style="padding-top:26px">
+  <article class="card"><div class="n">01</div><h3>Private by design</h3><p>Every company gets an isolated workspace. Datasets are only ever reachable by that company's signed-in users.</p></article>
+  <article class="card"><div class="n">02</div><h3>Bring your data</h3><p>CSV and Excel uploads with automatic detection of numbers, dates, categories and identifiers.</p></article>
+  <article class="card"><div class="n">03</div><h3>Instant dashboards</h3><p>KPIs, time trends, rankings, distributions and plain-language insights generated in seconds.</p></article>
+</section>
+{% endblock %}
