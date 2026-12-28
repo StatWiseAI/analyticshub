@@ -1,0 +1,6 @@
+{% extends "app_base.html" %}{% block content %}
+<div class="page-heading"><div><div class="eyebrow red">INTELLIGENCE LAYER</div><h1>AI Assistant</h1><p>Ask a question about the Uber India demo data.</p></div></div>
+{% include "_filters_demo.html" %}
+<div class="assistant-card"><div class="assistant-icon">✦</div><h2>What would you like to understand?</h2><p>Try: “What is the cancellation rate?”, “Which vehicle is most popular?”, “Top pickup location?”, “Which payment method is used most?”. {% if ai_on %}Answers are written by Google Gemini from an aggregated summary of the current view (no raw rows are sent).{% else %}Answers are computed directly from the data (rule-based). The site owner can enable Gemini by setting an API key.{% endif %}</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea name="question" placeholder="Ask a question…" required maxlength="300"></textarea><button class="ask-submit">Get answer →</button></form>
+{% if answer %}<div class="answer" style="white-space:pre-wrap"><div class="eyebrow red">{{ 'GEMINI · DATA-GROUNDED RESPONSE' if engine=='gemini' else 'RULE-BASED RESPONSE' }}</div>{{ answer }}</div>{% endif %}</div>{% endblock %}

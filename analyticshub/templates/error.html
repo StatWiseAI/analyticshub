@@ -1,0 +1,2 @@
+{% extends "site_base.html" %}{% block title %}Error {{ code }}{% endblock %}{% block content %}
+<div style="text-align:center;padding:80px 0"><div class="eyebrow red">ERROR {{ code }}</div><h1 class="big" style="font-size:44px">{{ message }}</h1><p style="margin:18px 0 28px">Check the address or head back to a safe place.</p><a class="btn dark" href="{{ url_for('home') }}">Back to home</a></div>{% endblock %}

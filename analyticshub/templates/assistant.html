@@ -1,0 +1,10 @@
+{% extends "app_base.html" %}{% block content %}
+<div class="page-heading"><div><div class="eyebrow red">INTELLIGENCE LAYER</div><h1>AI Assistant</h1><p>Ask questions about “{{ ds.name }}”.</p></div></div>
+<div class="assistant-card"><div class="assistant-icon">✦</div><h2>What would you like to understand?</h2>
+{% if not ai_on %}<p>The AI assistant is not enabled on this server. The site owner can enable it by setting a <code>GEMINI_API_KEY</code> (free from Google AI Studio).</p>
+{% else %}<p>Try: “Which group drives most of the total?”, “Any unusual patterns?”, “What should I look into first?”. Gemini answers from an <b>aggregated statistical summary</b> of this dataset — raw rows are never sent.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><textarea name="question" placeholder="Ask a question…" required maxlength="500">{{ q or '' }}</textarea>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;margin-top:12px;color:#555"><input type="checkbox" name="consent" style="margin-top:2px" required> <span>I understand that summary statistics of this dataset (column names, totals and top categories) are sent to Google's Gemini API. Depending on the API plan, Google may use free-tier data to improve its products — do not use this for confidential data.</span></label>
+<button class="ask-submit">Get answer →</button></form>{% endif %}
+{% if err %}<div class="answer" style="background:#fff0ee;color:#a42e24">{{ err }}</div>{% endif %}
+{% if answer %}<div class="answer" style="white-space:pre-wrap"><div class="eyebrow red">GEMINI · DATA-GROUNDED RESPONSE</div>{{ answer }}</div>{% endif %}</div>{% endblock %}

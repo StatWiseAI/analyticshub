@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · AnalyticsHub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/dashboard.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='css/site.css') }}">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script><script src="{{ url_for('static',filename='js/dashboard.js') }}" defer></script></head>
+<body><aside class="sidebar"><a class="brand" href="{{ url_for('home') }}">{% if mode=='demo' %}Uber<span>.</span>{% else %}Hub<span>.</span>{% endif %}</a>
+<div class="side-label">{{ 'PUBLIC DEMO' if mode=='demo' else 'DATASET' }}</div>
+<nav>{% if mode=='demo' %}{% for key,label,ep,icon in nav %}<a class="nav-link {% if page==key %}active{% endif %}" href="{% if key in ('overview','vehicle','revenue','rider','location') %}{{ url_for(ep,page=key) }}{% else %}{{ url_for(ep) }}{% endif %}"><span>{{icon}}</span>{{label}}</a>{% endfor %}
+{% else %}<a class="nav-link {% if page=='dash' %}active{% endif %}" href="{{ url_for('dataset',did=ds.id) }}"><span>◫</span>Dashboard</a>
+<a class="nav-link {% if page=='data' %}active{% endif %}" href="{{ url_for('dataset_data',did=ds.id) }}"><span>▤</span>Data preview</a>
+<a class="nav-link {% if page=='ai' %}active{% endif %}" href="{{ url_for('dataset_assistant',did=ds.id) }}"><span>✦</span>AI Assistant</a>
+<a class="nav-link" href="{{ url_for('workspace') }}"><span>←</span>Workspace</a>{% endif %}</nav>
+<div class="sidebar-bottom">{% if mode=='demo' %}<div class="live-dot"></div><span>Sample data</span>{% else %}<div class="live-dot"></div><span>{{ current_user.company.name }}</span>{% endif %}</div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">{{ 'UBER INDIA · OPERATIONS INTELLIGENCE' if mode=='demo' else 'PRIVATE · ' ~ current_user.company.name|upper }}</div><div class="top-title">{{ 'Executive analytics' if mode=='demo' else 'Dataset analytics' }}</div></div>
+{% if mode=='demo' %}<span style="display:flex;gap:10px;align-items:center"><a class="ai-button" href="{{ url_for('demo.ai_page') }}">✦ Ask AI</a>{% if current_user.is_authenticated %}<a class="btn ghost sm" href="{{ url_for('workspace') }}">My workspace</a>{% else %}<a class="btn ghost sm" href="{{ url_for('register') }}">Create workspace</a>{% endif %}</span>
+{% else %}<a class="btn ghost sm" href="{{ url_for('workspace') }}">← All datasets</a>{% endif %}</header>
+{% include "_flash.html" %}
+<section class="content">{% block content %}{% endblock %}</section><footer>ANALYTICSHUB <span>•</span> DATA-DRIVEN DECISIONS</footer></main></body></html>

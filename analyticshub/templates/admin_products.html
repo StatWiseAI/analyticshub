@@ -1,0 +1,31 @@
+{% extends "site_base.html" %}{% block title %}Admin · Catalogue{% endblock %}{% block content %}
+<h1>Catalogue &amp; client access</h1>
+<p class="muted">Set each app's deploy URL, publish it to the public catalogue, and grant company access. Only you (site admin) see this page.</p>
+{% for p in products %}
+  <section class="card" style="margin-bottom:16px">
+    <h3>{{ p.name }} <span class="eyebrow">{{ p.slug }}</span></h3>
+    <form method="post" action="{{ url_for('admin_product_update', pid=p.id) }}" style="display:grid;gap:8px;max-width:640px">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Deploy URL (Streamlit Cloud link)
+        <input style="width:100%" name="deploy_url" value="{{ p.deploy_url }}" placeholder="https://…streamlit.app/"></label>
+      <label>Tagline <input style="width:100%" name="tagline" value="{{ p.tagline }}"></label>
+      <label><input type="checkbox" name="is_public" {% if p.is_public %}checked{% endif %}> Show on public /products page</label>
+      <button class="btn red" type="submit">Save</button>
+    </form>
+    <details style="margin-top:10px"><summary>Company access ({{ companies|length }} companies)</summary>
+      <table style="width:100%;margin-top:8px">
+      {% for co in companies %}
+        <tr><td>{{ co.name }}</td>
+        <td><form method="post" action="{{ url_for('admin_grant_toggle') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="product_id" value="{{ p.id }}">
+          <input type="hidden" name="company_id" value="{{ co.id }}">
+          {% if (co.id, p.id) in grants %}<button class="btn ghost" type="submit">Revoke</button>
+          {% else %}<button class="btn red" type="submit">Grant</button>{% endif %}
+        </form></td></tr>
+      {% endfor %}
+      </table>
+    </details>
+  </section>
+{% endfor %}
+{% endblock %}

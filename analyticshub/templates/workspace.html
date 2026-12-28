@@ -1,0 +1,10 @@
+{% extends "site_base.html" %}{% block title %}Workspace | AnalyticsHub{% endblock %}{% block content %}
+{% include "workspace_apps.html" %}
+<div class="page-heading"><div><div class="eyebrow red">PRIVATE COMPANY WORKSPACE</div><h1>{{ current_user.company.name }}</h1><p>Welcome, {{ current_user.name }} · {{ current_user.role|title }}</p></div><span class="tag">PRIVATE</span></div>
+<div class="panel upload"><h2>Upload a dataset</h2><p class="muted">CSV or Excel (.xlsx), up to {{ max_mb }} MB. CSV is fastest; large Excel files can take a little longer. The first sheet is used for Excel.</p>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="drop"><input id="file" type="file" name="file" accept=".csv,.xlsx" required><b style="font-size:22px;color:var(--red)">＋</b><span id="fname">Choose a CSV or Excel file</span></label>
+<label>Dataset name (optional)</label><input type="text" name="name" maxlength="200" placeholder="e.g. Q4 sales"><div style="margin-top:18px"><button class="btn red">Upload &amp; analyse</button></div></form></div>
+<div class="panel"><h2>Your datasets <span class="muted">({{ datasets|length }})</span></h2>
+{% for d in datasets %}<div class="drow"><div><a class="t" href="{{ url_for('dataset',did=d.id) }}">{{ d.name }}</a><small>{{ d.original_filename }} · {{ "{:,}".format(d.row_count) }} rows · {{ d.col_count }} columns · {{ d.created_at.strftime('%d %b %Y') }}</small></div><a class="btn ghost sm" href="{{ url_for('dataset',did=d.id) }}">Open dashboard →</a></div>
+{% else %}<p class="muted" style="padding:24px 0">No datasets yet — upload your first file above.</p>{% endfor %}</div>{% endblock %}

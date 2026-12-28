@@ -1,0 +1,14 @@
+{% if apps %}
+<section style="margin:14px 0">
+  <h2>Your analytics apps</h2>
+  <p class="muted">Included with your plan — each opens in its own window; your hub datasets stay private here.</p>
+  <div class="grid3">
+  {% for p in apps %}
+    <article class="card"><div class="n">{{ p.category }}</div><h3>{{ p.name }}</h3><p>{{ p.tagline }}</p>
+      {% if p.deploy_url %}<a class="btn red" href="{{ p.deploy_url }}" target="_blank" rel="noopener">Open app ↗</a>
+      {% else %}<span class="muted">URL coming soon</span>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}

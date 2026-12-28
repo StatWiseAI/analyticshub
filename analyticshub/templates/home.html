@@ -1,0 +1,7 @@
+{% extends "site_base.html" %}{% block title %}AnalyticsHub | Business intelligence for every company{% endblock %}{% block content %}
+<section style="padding-top:30px"><div class="eyebrow red">BUSINESS INTELLIGENCE PLATFORM</div><h1 class="big">Turn any spreadsheet<br>into <span>decisions.</span></h1>
+<p class="lead">Upload CSV or Excel files to your company's private workspace and get automatic KPIs, trends, breakdowns and insights — no setup, no code.</p>
+<div class="actions"><a class="btn red" href="{{ url_for('register') }}">Create your workspace</a><a class="btn ghost" href="{{ url_for('demo.home') }}">Explore the live Uber India demo</a></div>
+<div class="grid3"><article class="card"><div class="n">01</div><h3>Private by design</h3><p>Every company gets an isolated workspace. Datasets are only ever reachable by that company's signed-in users.</p></article>
+<article class="card"><div class="n">02</div><h3>Bring your data</h3><p>CSV and Excel uploads with automatic detection of numbers, dates, categories and identifiers.</p></article>
+<article class="card"><div class="n">03</div><h3>Instant dashboards</h3><p>KPIs, time trends, rankings, distributions and plain-language insights generated in seconds.</p></article></div></section>{% endblock %}

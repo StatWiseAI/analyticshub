@@ -1,0 +1,1 @@
+{% with m = get_flashed_messages(with_categories=true) %}{% if m %}<div class="flash">{% for c, t in m %}<div class="msg {{ c }}">{{ t }}</div>{% endfor %}</div>{% endif %}{% endwith %}

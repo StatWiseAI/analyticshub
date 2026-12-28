@@ -1,0 +1,24 @@
+{% extends "site_base.html" %}{% block title %}Products | AnalyticsHub{% endblock %}{% block content %}
+<section style="padding-top:30px"><div class="eyebrow red">STATWISE AI PRODUCT LINE</div>
+<h1 class="big">Analytics products, <span>ready to run.</span></h1>
+<p class="lead">Each app follows the same standard: your own data upload, a documented data structure,
+a bundled example dataset, and a disciplined AI assistant that only ever sees aggregated summaries.</p>
+{% if current_user.is_authenticated %}<p><a class="btn ghost" href="{{ url_for('workspace') }}">← Your workspace</a></p>{% endif %}
+<div class="grid3">
+{% for p in products %}
+  <article class="card">
+    <div class="n">{{ p.category }}</div>
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.tagline }}</p>
+    {% if p.deploy_url %}
+      <a class="btn red" href="{{ p.deploy_url }}" target="_blank" rel="noopener">Open app ↗</a>
+      {% if current_user.is_authenticated and p.id in granted_ids %}<span class="eyebrow" style="margin-left:8px">included for your company</span>{% endif %}
+    {% else %}
+      <span class="muted">URL coming soon</span>
+    {% endif %}
+  </article>
+{% else %}
+  <p>No products published yet.</p>
+{% endfor %}
+</div></section>
+{% endblock %}

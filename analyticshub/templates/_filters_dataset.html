@@ -1,0 +1,6 @@
+<form class="filters" method="get">
+<div><label>MEASURE</label><select name="metric">{% for n in res.opts.numerics %}<option {% if res.sel.metric==n %}selected{% endif %}>{{ n }}</option>{% else %}<option value="">Record count</option>{% endfor %}</select></div>
+<div><label>AGGREGATE</label><select name="agg"><option value="sum" {% if res.sel.agg=='sum' %}selected{% endif %}>Sum</option><option value="mean" {% if res.sel.agg=='mean' %}selected{% endif %}>Average</option></select></div>
+<div><label>GROUP BY</label><select name="group">{% for n in res.opts.cats %}<option {% if res.sel.group==n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<div><label>DATE FIELD</label><select name="date">{% for n in res.opts.dates %}<option {% if res.sel.date==n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<button>Update</button><a class="reset" href="{{ request.path }}">Reset</a></form>
