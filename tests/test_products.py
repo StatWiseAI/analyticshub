@@ -35,7 +35,8 @@ class ProductsTest(unittest.TestCase):
             self.assertGreaterEqual(len(prods), 12)
         r = self.c.get("/products")
         self.assertEqual(r.status_code, 200)
-        self.assertIn("No products published yet", r.text)  # seeds stay private until you publish them
+        self.assertIn("organized by service", r.text)
+        self.assertIn("More on the way", r.text)  # service sections render even when nothing is public
 
     def test_hidden_until_public(self):
         r = self.c.get("/products")

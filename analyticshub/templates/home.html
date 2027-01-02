@@ -94,17 +94,18 @@
     <div>
       <span class="hz-eyebrow">STATWISE AI · ANALYTICS PLATFORM</span>
       <h1>Your data. Your apps.<br><span class="grad">Statistical expertise, built in.</span></h1>
-      <p class="sub">Create a private workspace, upload a spreadsheet, and get instant KPIs, trends and
-      breakdowns — plus a curated product line from supply-chain risk to clinical CDISC, each with a
-      disciplined AI assistant that only ever sees aggregated summaries.</p>
+      <p class="sub">The AnalyticsHub platform turns any spreadsheet into instant KPIs, trends and
+      breakdowns — and connects your workspace to our full line of <b style="color:#E7F1FA">30+ analytics
+      applications</b> across data science, AI agents, intelligent automation and advanced research.
+      Every application ships with a disciplined AI assistant that only ever sees aggregated summaries.</p>
       <div class="hz-cta">
         <a class="hz-btn primary" href="{{ url_for('register') }}">Create your workspace →</a>
         <a class="hz-btn ghost" href="{{ url_for('products') }}">Browse the product line</a>
       </div>
       <div class="hz-stats">
-        <div><b>12</b><span>Analytics products</span></div>
+        <div><b>30+</b><span>Analytics applications</span></div>
+        <div><b><em>4</em></b><span>Core service lines</span></div>
         <div><b>500k</b><span>Rows per upload</span></div>
-        <div><b><em>100%</em></b><span>Tenant-isolated</span></div>
         <div><b>&lt;30s</b><span>Upload → insight</span></div>
       </div>
     </div>
@@ -117,9 +118,26 @@
 </section>
 
 <section class="wrap-inner hz-section">
-  <h2 class="hz-h2">The product line — <span class="accent">every app, one standard.</span></h2>
-  <p class="hz-lead2">From supply-chain risk to clinical CDISC: every product ships with your-own-data upload,
-  a documented data dictionary, a bundled example dataset and a grounded AI assistant.</p>
+  <h2 class="hz-h2">Four core services — <span class="accent">one platform.</span></h2>
+  <p class="hz-lead2">Whatever your domain, the work falls into four lines of expertise. Every application
+  in the hub is built on at least one of them — many combine several.</p>
+  <div class="hz-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="hz-card"><div class="hz-icon">📊</div><h3>Data Science &amp; Business Intelligence</h3>
+      <p>Dashboards, KPIs, forecasting and reporting that turn operational data into decisions.</p></div>
+    <div class="hz-card"><div class="hz-icon">🤖</div><h3>AI Agent Engineering</h3>
+      <p>Grounded agents — retrieval over your own SOPs, tool use, consent and rate limits by design.</p></div>
+    <div class="hz-card"><div class="hz-icon">⚙️</div><h3>AI Applications &amp; Intelligent Automation</h3>
+      <p>Interactive applications that automate prediction, scoring and monitoring end to end.</p></div>
+    <div class="hz-card"><div class="hz-icon">🔬</div><h3>Research &amp; Advanced Analytics</h3>
+      <p>Statistical rigor: experimental design, survival analysis, multiplicity control, defensible inference.</p></div>
+  </div>
+</section>
+
+<section class="wrap-inner hz-section">
+  <h2 class="hz-h2">Selected applications — <span class="accent">every app, one standard.</span></h2>
+  <p class="hz-lead2">A curated selection from the line, chosen to show the range. The full catalogue —
+  <a href="{{ url_for('products') }}" style="color:#00D2FF">30+ applications across the four services →</a> —
+  is organized by service, and grows continuously.</p>
   <div class="hz-grid">
     <div class="hz-card">
       <span class="tag">Markets</span>

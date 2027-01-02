@@ -295,8 +295,9 @@ def create_app(config=None):
         if current_user.is_authenticated:
             granted_ids = {g.product_id for g in db.session.scalars(
                 db.select(Grant).filter_by(company_id=current_user.company_id))}
+        from .catalog import SERVICES
         return render_template("products.html", page="products", products=pubs,
-                               granted_ids=granted_ids)
+                               services=SERVICES, granted_ids=granted_ids)
 
     # ------------------------------------------------------------ admin (site admin)
     def require_site_admin():

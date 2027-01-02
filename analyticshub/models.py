@@ -71,6 +71,7 @@ class Product(db.Model):
     tagline = db.Column(db.String(250), nullable=False, default="")
     description = db.Column(db.Text, nullable=False, default="")
     category = db.Column(db.String(60), nullable=False, default="Analytics")
+    services = db.Column(db.String(200), nullable=False, default="")  # comma keys of catalog.SERVICES
     deploy_url = db.Column(db.String(400), nullable=False, default="")  # Streamlit Cloud URL
     is_public = db.Column(db.Boolean, nullable=False, default=False)   # shown on /products
     sort_order = db.Column(db.Integer, nullable=False, default=100)
