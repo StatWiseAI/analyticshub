@@ -25,7 +25,7 @@ class Config:
     MAX_ROWS = int(os.getenv("MAX_ROWS", "500000"))
     DATA_DIR = Path(os.getenv("DATA_DIR", BASE / "instance" / "datasets"))
     STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "file")  # "file" (disk) or "db" (stored in the database)
-    ALLOWED_EXTENSIONS = {"csv", "xlsx"}
+    ALLOWED_EXTENSIONS = {"csv", "xlsx", "xls", "tsv"}
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = IS_PROD

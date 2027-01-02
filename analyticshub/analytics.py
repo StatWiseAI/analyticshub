@@ -13,9 +13,17 @@ class IngestError(ValueError):
 
 
 def read_table(file_obj, ext):
+    """Dispatch CSV / TSV / Excel (xlsx + legacy xls) into a DataFrame."""
+    if ext in ("tsv",):
+        return pd.read_csv(file_obj, sep="\t")
+    return _read_table(file_obj, ext)
+
+
+def _read_table(file_obj, ext):
     try:
-        if ext == "xlsx":
-            df = pd.read_excel(file_obj, sheet_name=0, engine="openpyxl")
+        if ext in ("xlsx", "xls"):
+            df = pd.read_excel(file_obj, sheet_name=0,
+                               engine="openpyxl" if ext == "xlsx" else "xlrd")
         else:
             for enc in ("utf-8-sig", "latin-1"):
                 file_obj.seek(0)
